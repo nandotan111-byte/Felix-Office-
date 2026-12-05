@@ -1,0 +1,39 @@
+appId: com.samuderaberlianintan.felixoffice
+productName: Felix Office Assistant
+copyright: Copyright © 2026 Samudera Berlian Intan
+
+directories:
+  output: release
+  buildResources: public
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+
+extraResources:
+  - from: node_modules/sql.js/dist/sql-wasm.wasm
+    to: sql-wasm.wasm
+  - from: public/assets/aistudio/images__1__21962f59.jpeg
+    to: assets/images__1__21962f59.jpeg
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Felix Office Assistant
+  artifactName: Felix Office Assistant Setup.exe
+
+portable:
+  artifactName: Felix Office Assistant.exe
